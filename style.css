@@ -5,10 +5,17 @@
     box-sizing: border-box;
 }
 
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #111827;
     color: white;
+    overflow: hidden;
 }
 
 header {
@@ -28,9 +35,220 @@ header p {
 #app {
     width: 100%;
     height: calc(100vh - 110px);
+    height: calc(100dvh - 110px);
 }
 
 #scene-container {
     width: 100%;
     height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+#scene-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* =========================================
+   GUI PANEL
+========================================= */
+
+.mobile-gui-panel {
+    position: fixed !important;
+    z-index: 1000 !important;
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    touch-action: pan-y;
+}
+
+.mobile-gui-panel .children {
+    max-height: none;
+}
+
+/* =========================================
+   DRAG HANDLE
+========================================= */
+
+.gui-drag-handle {
+    min-height: 38px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #263449;
+    color: white;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.gui-drag-handle:active {
+    cursor: grabbing;
+}
+
+.gui-drag-handle span {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.gui-drag-handle button {
+    width: 28px;
+    height: 26px;
+    border: none;
+    border-radius: 4px;
+    background: #475569;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.gui-drag-handle button:hover {
+    background: #64748b;
+}
+
+/* =========================================
+   DOCKING POSITIONS
+========================================= */
+
+.mobile-gui-panel.dock-left {
+    left: 12px;
+    right: auto;
+    top: 12px;
+    bottom: auto;
+}
+
+.mobile-gui-panel.dock-right {
+    left: auto;
+    right: 12px;
+    top: 12px;
+    bottom: auto;
+}
+
+.mobile-gui-panel.dock-bottom {
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 12px;
+    width: auto;
+    max-width: none;
+    max-height: 55dvh;
+}
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 700px) {
+    header {
+        padding: 14px 10px;
+    }
+
+    header h1 {
+        font-size: 21px;
+        margin-bottom: 6px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    #app {
+        height: calc(100vh - 78px);
+        height: calc(100dvh - 78px);
+    }
+
+    .mobile-gui-panel {
+        width: min(290px, calc(100vw - 24px));
+        max-height: 65dvh;
+        font-size: 12px;
+    }
+
+    .mobile-gui-panel.dock-bottom {
+        max-height: 48dvh;
+    }
+
+    .gui-drag-handle {
+        min-height: 42px;
+    }
+
+    .gui-drag-handle button {
+        width: 34px;
+        height: 32px;
+    }
+
+    .mobile-gui-panel input,
+    .mobile-gui-panel select {
+        min-height: 28px;
+    }
+}
+
+/* =========================================
+   EXPLANATION PANEL
+========================================= */
+
+#explanation-panel {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 500;
+
+    width: min(340px, calc(100vw - 32px));
+    padding: 16px;
+
+    background: rgba(31, 41, 55, 0.95);
+    border: 1px solid #475569;
+    border-radius: 10px;
+
+    color: white;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+
+    pointer-events: none;
+}
+
+#explanation-panel h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #38bdf8;
+}
+
+#explanation-panel h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+#explanation-panel p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+@media (max-width: 700px) {
+    #explanation-panel {
+        left: 10px;
+        bottom: 10px;
+        width: min(280px, calc(100vw - 20px));
+        padding: 12px;
+    }
+
+    #explanation-panel h2 {
+        font-size: 14px;
+    }
+
+    #explanation-panel h3 {
+        font-size: 12px;
+    }
+
+    #explanation-panel p {
+        font-size: 11px;
+    }
 }
